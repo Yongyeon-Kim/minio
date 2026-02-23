@@ -1,0 +1,11 @@
+# Rust build artifacts
+/target/
+
+# IDE settings
+.vscode/
+
+# Log files
+*.log
+
+# macOS folder attributes
+.DS_Store
