@@ -1,0 +1,21 @@
+services:
+  console:
+    build:
+      context: console_rustfs
+      dockerfile : Dockerfile
+    container_name: console_rustfs
+    restart: always
+    environment:
+      - RUSTFS_CONSOLE_ADDRESS=:3000
+      - RUSTFS_OBS_ENDPOINT=http://172.16.10.175:9900
+      - USER_UID=1001
+      - USER_GID=1001
+    ports:
+      - '9901:3000'
+    networks:
+      - minio
+  
+
+networks:
+  minio:
+    driver: bridge

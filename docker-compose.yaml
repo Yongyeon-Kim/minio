@@ -1,0 +1,24 @@
+services:
+  minio_server:
+    image: quay.io/minio/minio:RELEASE.2025-04-22T22-12-26Z
+    container_name: minio_server
+    environment:
+      - MINIO_ROOT_USER=admin
+      - MINIO_ROOT_PASSWORD=password
+      - USER_UID=1001
+      - USER_GID=1001
+      - MINIO_BROWSER=on
+      - SETTINGS_FLAVOR=erasure
+    restart: always
+    volumes:
+      - ./data:/data
+    ports:
+      - '9002:9001'
+      - '9000:9000'
+    networks:
+      - minio
+    command: server /data --console-address ":9001" --address ":9000"
+
+networks:
+  minio:
+    driver: bridge
